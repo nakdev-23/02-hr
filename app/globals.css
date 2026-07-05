@@ -1,0 +1,252 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------------------------------------------------------------
+   Design tokens — "Operations-grade" HR console
+   Emerald as the operational brand, cool-slate neutrals,
+   status colors for a data-dense but calm dashboard.
+   OKLCH throughout for perceptual consistency.
+   --------------------------------------------------------------- */
+:root {
+  --bg: oklch(0.984 0.004 247);
+  --surface: oklch(1 0 0);
+  --surface-2: oklch(0.968 0.006 247);
+  --surface-3: oklch(0.945 0.008 247);
+  --ink: oklch(0.24 0.03 255);
+  --ink-2: oklch(0.38 0.028 255);
+  --muted: oklch(0.53 0.022 255);
+  --border: oklch(0.916 0.01 250);
+  --border-strong: oklch(0.86 0.014 250);
+
+  --primary: oklch(0.6 0.128 163);
+  --primary-hover: oklch(0.54 0.13 163);
+  --primary-soft: oklch(0.95 0.03 163);
+  --primary-ink: oklch(0.42 0.11 163);
+  --on-primary: oklch(0.99 0.01 163);
+
+  --accent: oklch(0.56 0.16 255);
+  --accent-soft: oklch(0.95 0.03 255);
+  --accent-ink: oklch(0.44 0.15 255);
+
+  --success: oklch(0.62 0.14 158);
+  --success-soft: oklch(0.95 0.035 158);
+  --success-ink: oklch(0.44 0.11 158);
+
+  --warning: oklch(0.72 0.14 70);
+  --warning-soft: oklch(0.95 0.05 80);
+  --warning-ink: oklch(0.5 0.11 62);
+
+  --danger: oklch(0.58 0.2 25);
+  --danger-soft: oklch(0.95 0.03 25);
+  --danger-ink: oklch(0.5 0.19 25);
+
+  --ring: oklch(0.6 0.128 163);
+
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+
+  --shadow-xs: 0 1px 2px 0 oklch(0.24 0.03 255 / 0.05);
+  --shadow-sm: 0 1px 3px 0 oklch(0.24 0.03 255 / 0.08), 0 1px 2px -1px oklch(0.24 0.03 255 / 0.06);
+  --shadow-md: 0 4px 12px -2px oklch(0.24 0.03 255 / 0.1), 0 2px 6px -2px oklch(0.24 0.03 255 / 0.06);
+  --shadow-lg: 0 12px 32px -8px oklch(0.24 0.03 255 / 0.16), 0 4px 12px -4px oklch(0.24 0.03 255 / 0.08);
+}
+
+.dark {
+  --bg: oklch(0.19 0.014 258);
+  --surface: oklch(0.235 0.016 258);
+  --surface-2: oklch(0.275 0.018 258);
+  --surface-3: oklch(0.32 0.02 258);
+  --ink: oklch(0.96 0.005 250);
+  --ink-2: oklch(0.86 0.008 250);
+  --muted: oklch(0.68 0.016 255);
+  --border: oklch(0.34 0.018 258);
+  --border-strong: oklch(0.42 0.02 258);
+
+  --primary: oklch(0.7 0.14 164);
+  --primary-hover: oklch(0.76 0.14 164);
+  --primary-soft: oklch(0.32 0.05 164);
+  --primary-ink: oklch(0.82 0.13 164);
+  --on-primary: oklch(0.18 0.03 164);
+
+  --accent: oklch(0.68 0.14 255);
+  --accent-soft: oklch(0.32 0.05 255);
+  --accent-ink: oklch(0.82 0.11 255);
+
+  --success: oklch(0.72 0.13 158);
+  --success-soft: oklch(0.32 0.05 158);
+  --success-ink: oklch(0.82 0.12 158);
+
+  --warning: oklch(0.78 0.13 72);
+  --warning-soft: oklch(0.34 0.05 72);
+  --warning-ink: oklch(0.85 0.12 78);
+
+  --danger: oklch(0.66 0.18 25);
+  --danger-soft: oklch(0.33 0.07 25);
+  --danger-ink: oklch(0.82 0.13 25);
+
+  --ring: oklch(0.7 0.14 164);
+
+  --shadow-xs: 0 1px 2px 0 oklch(0 0 0 / 0.3);
+  --shadow-sm: 0 1px 3px 0 oklch(0 0 0 / 0.4), 0 1px 2px -1px oklch(0 0 0 / 0.3);
+  --shadow-md: 0 4px 12px -2px oklch(0 0 0 / 0.45), 0 2px 6px -2px oklch(0 0 0 / 0.3);
+  --shadow-lg: 0 12px 32px -8px oklch(0 0 0 / 0.55), 0 4px 12px -4px oklch(0 0 0 / 0.4);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-ink: var(--primary-ink);
+  --color-on-primary: var(--on-primary);
+
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-ink: var(--accent-ink);
+
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-success-ink: var(--success-ink);
+
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-warning-ink: var(--warning-ink);
+
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-danger-ink: var(--danger-ink);
+
+  --color-ring: var(--ring);
+
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+
+  --font-sans: var(--font-fira-sans), var(--font-noto-thai), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-fira-code), var(--font-noto-thai), ui-monospace, monospace;
+
+  --shadow-xs: var(--shadow-xs);
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+}
+
+* {
+  border-color: var(--color-border);
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.font-display {
+  font-family: var(--font-mono);
+  letter-spacing: -0.01em;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+  font-family: var(--font-mono);
+}
+
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+/* Visible, consistent focus ring */
+:focus-visible {
+  outline: 2px solid var(--color-ring);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+::selection {
+  background: var(--color-primary-soft);
+  color: var(--color-primary-ink);
+}
+
+/* Slim, calm scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border-strong) transparent;
+}
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--color-border-strong);
+  border-radius: 999px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+
+@keyframes shimmer {
+  100% { transform: translateX(100%); }
+}
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-surface-2);
+}
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in oklch, var(--color-surface-3) 70%, transparent),
+    transparent
+  );
+  animation: shimmer 1.5s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .skeleton::after { animation: none; }
+}
+
+/* Print — payslip only */
+@media print {
+  @page { margin: 14mm; }
+  body { background: #fff; color: #000; }
+  .no-print { display: none !important; }
+  .print-area {
+    box-shadow: none !important;
+    border: none !important;
+  }
+  .print-break { page-break-inside: avoid; }
+}
