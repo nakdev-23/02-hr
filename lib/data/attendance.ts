@@ -33,10 +33,18 @@ function approvedLeaveDates(employeeId: string): Set<string> {
 }
 
 function timeOn(dateISO: string, h: number, m: number): string {
+  // Normalize minute overflow (e.g. m=74 -> +1h, 14m) so we never build an
+  // invalid time string like "08:74:00".
+  h += Math.floor(m / 60);
+  m = m % 60;
   return `${dateISO}T${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:00`;
 }
 
-/** Generate attendance for the current month, up to (and including) today. */
+/**
+ * Generate attendance for the current month, up to (but NOT including) today.
+ * Today is intentionally left unseeded so employees can clock in/out themselves
+ * on the attendance page.
+ */
 export function generateAttendance(): AttendanceRecord[] {
   const records: AttendanceRecord[] = [];
   const now = new Date();
@@ -48,7 +56,7 @@ export function generateAttendance(): AttendanceRecord[] {
     const rng = seeded(emp.id);
     const leaveDates = approvedLeaveDates(emp.id);
 
-    for (let day = 1; day <= todayDate; day++) {
+    for (let day = 1; day < todayDate; day++) {
       const d = new Date(year, month, day);
       const iso = toISODate(d);
       const dow = d.getDay(); // 0 Sun .. 6 Sat

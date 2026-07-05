@@ -57,6 +57,7 @@ export function formatThaiMonth(input: string | Date): string {
 export function formatTime(input: string | Date | null | undefined): string {
   if (!input) return "—";
   const d = typeof input === "string" ? new Date(input) : input;
+  if (Number.isNaN(d.getTime())) return "—"; // guard invalid dates so the UI never crashes
   return new Intl.DateTimeFormat("th-TH", {
     hour: "2-digit",
     minute: "2-digit",

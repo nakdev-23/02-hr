@@ -76,6 +76,12 @@ export const useAttendance = create<AttendanceState>()(
         }));
       },
     }),
-    { name: "nkt-attendance", version: 1 },
+    {
+      name: "nkt-attendance",
+      version: 2,
+      // v2: today is no longer pre-seeded (so employees can clock in). Reset any
+      // stale persisted data that still contains a pre-filled "today" record.
+      migrate: () => ({ records: generateAttendance() }),
+    },
   ),
 );
